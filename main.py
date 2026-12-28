@@ -72,14 +72,13 @@ def save_message(message, payload):
         method="POST"
     )
 
-try:
-    with urllib.request.urlopen(req, timeout=20) as 
-response:
-        print("Supabase save status:", response.status)
-except urllib.error.HTTPError as error:
-    print("SUPABASE ERROR:", error.code)
-    print(error.read().decode("utf-8", errors="replace"))
-    raise
+    try:
+        with urllib.request.urlopen(req, timeout=20) as response:
+            print("Supabase save status:", response.status)
+    except urllib.error.HTTPError as error:
+        print("SUPABASE ERROR:", error.code)
+        print(error.read().decode("utf-8", errors="replace"))
+        raise
 
 
 @app.route("/webhook", methods=["POST"])
