@@ -72,8 +72,9 @@ def save_message(message, payload):
         method="POST"
     )
 
-    try:
-    with urllib.request.urlopen(req, timeout=20) as response:
+try:
+    with urllib.request.urlopen(req, timeout=20) as 
+response:
         print("Supabase save status:", response.status)
 except urllib.error.HTTPError as error:
     print("SUPABASE ERROR:", error.code)
